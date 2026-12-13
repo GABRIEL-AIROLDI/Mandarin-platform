@@ -1,0 +1,94 @@
+{
+  "22c45f3115eee24c": {
+    "text": "你好",
+    "sha256": "4955ab770823b7f8173b6b7a04439067a79e2193cfb22e3158e7bf2280196bbb"
+  },
+  "7e09ed127f8a582e": {
+    "text": "三个学生",
+    "sha256": "8be3d4973f853a6fb278d92a9658f113fedcf8b8d0aa4077f344979b307c59bc"
+  },
+  "65ebfe7517b7fc7b": {
+    "text": "我喝水",
+    "sha256": "34bc4e4023fa224028f518fef716f74f80f3cf402054de3bca7bb66792178306"
+  },
+  "a7b4ac383a8fbc3f": {
+    "text": "她是老师",
+    "sha256": "97c1dfb79c540814e27daf1b0d09f52eea4b31fff6b156dc03037792b624c1bb"
+  },
+  "5f9c203c22e7cb89": {
+    "text": "我们下午三点见。",
+    "sha256": "74144694a47f2eaf0884df7b8e48317c040d2cc6366c3e082eec217ba5d19614"
+  },
+  "f6dae39e89c25817": {
+    "text": "请在学校门口等我。",
+    "sha256": "b11cd31ad6af1f35959a593f9f97580a949576aa2175d05656ab14376923311b"
+  },
+  "da608adf3057b186": {
+    "text": "这个比那个便宜。",
+    "sha256": "c4a4348e03b23285c1d48c792fd6837686f0fc00e99caf95284d4684217e6212"
+  },
+  "cf31bacd5ff299d5": {
+    "text": "我坐公共汽车去上班。",
+    "sha256": "07c388707acebc253365edee1ed82235a1190ff50bd2396c47102f5570ddc23e"
+  },
+  "ae3077533d1bfb0b": {
+    "text": "因为下雨，比赛改到明天了。",
+    "sha256": "6189cecc78a9c6435b82756b563b0a1aaf380dc481d99f76669f603466b8cddb"
+  },
+  "6f8cb5f9d3d0121d": {
+    "text": "如果你有空，就来我家吃饭吧。",
+    "sha256": "08692b9fef5996edf94054dd9f4620fd812772a6d55f418c9944f2b167ccbcd2"
+  },
+  "630cfaabc54755e2": {
+    "text": "我把手机忘在办公室了。",
+    "sha256": "c1218054470847faae3425b02852e2a478ebfbdc83787699471eff6286ee55bb"
+  },
+  "2f585adf6c6af3b2": {
+    "text": "这条路太远，我们换一条吧。",
+    "sha256": "0fe97af7cee472db0af51e04efb6923567c9a81c9c1ff2503e8d3ef60c8702a7"
+  },
+  "tons-0": {
+    "text": "妈",
+    "sha256": "79405b020dd5a12df33dbad1a789afa93758b656f224a8931edca98b3efed65f"
+  },
+  "tons-1": {
+    "text": "麻",
+    "sha256": "689a20e8ee1c30e0f6273a4cffe2ce666129ba2b8bff72dd716baf973e37bd5f"
+  },
+  "tons-2": {
+    "text": "马",
+    "sha256": "f36341e28b8da830d6c7025ecb8fdf3df659e84c16fb8375792ef926e426a40a"
+  },
+  "tons-3": {
+    "text": "骂",
+    "sha256": "8a592b896d9d39e2d6b80d9029aae2864a5da413e451c2b4bc6a32d4b70542d5"
+  },
+  "saudar-0": {
+    "text": "你好！",
+    "sha256": "64a4d635a2e6c34ae2532b0f488c1265d38b41b503d54ca883cbc338887c5b0a"
+  },
+  "saudar-1": {
+    "text": "你",
+    "sha256": "595d84db89250b097c00be30276cc45c859e4344b9958b82f587bc333856c438"
+  },
+  "saudar-2": {
+    "text": "好",
+    "sha256": "134e25e3872b8bc15bbb58ea69d782d17272449dab02e120dc3377fa26a5f924"
+  },
+  "nome-0": {
+    "text": "你叫什么名字？",
+    "sha256": "77a9aef760c851369786070f282f6cd73bdcf77d5b7ee68d505fa0733cda727a"
+  },
+  "nome-1": {
+    "text": "我叫安娜。",
+    "sha256": "0993bc38f8a89a72bb32d74d848e58074f04135e85c3a9e3f21b072c0259bc69"
+  },
+  "origem-0": {
+    "text": "你是哪国人？",
+    "sha256": "e04c37b02e6506e4c65a4324c27ebb534a2e5a206c58127034b0cfdb23bcd469"
+  },
+  "origem-1": {
+    "text": "我是巴西人。",
+    "sha256": "9b9a52bbe6b4d6da17c15599996b3b0a3ac42fa33408beac6f8856c2b50be7ef"
+  }
+}

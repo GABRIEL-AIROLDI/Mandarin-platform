@@ -1,0 +1,23 @@
+{
+  "name": "caderno-mandarim",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint src",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "hanzi-writer": "3.7.3"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vite": "6.4.3",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "eslint": "9.28.0",
+    "typescript-eslint": "8.33.0"
+  }
+}

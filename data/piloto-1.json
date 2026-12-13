@@ -1,0 +1,448 @@
+{
+  "lessons": {
+    "tons": {
+      "level": 0,
+      "title": "Os quatro tons",
+      "goal": "Reconheça as marcas de tom no pinyin.",
+      "lines": [
+        [
+          "妈",
+          "mā",
+          "mãe"
+        ],
+        [
+          "麻",
+          "má",
+          "cânhamo"
+        ],
+        [
+          "马",
+          "mǎ",
+          "cavalo"
+        ],
+        [
+          "骂",
+          "mà",
+          "repreender"
+        ]
+      ],
+      "note": "No primeiro tom, a voz se mantém alta. No segundo, sobe. O terceiro é baixo e pode voltar a subir quando isolado. No quarto, a voz cai.",
+      "task": "Qual grafia representa o segundo tom?",
+      "options": [
+        "mā",
+        "má",
+        "mǎ",
+        "mà"
+      ],
+      "answer": 1,
+      "feedback": "O acento agudo em má marca o segundo tom.",
+      "stroke": "一"
+    },
+    "saudar": {
+      "level": 0,
+      "title": "Um primeiro cumprimento",
+      "goal": "Reconheça uma saudação e seus dois caracteres.",
+      "lines": [
+        [
+          "你好！",
+          "Nǐ hǎo!",
+          "Olá!"
+        ],
+        [
+          "你",
+          "nǐ",
+          "você"
+        ],
+        [
+          "好",
+          "hǎo",
+          "bom"
+        ]
+      ],
+      "note": "Juntos, 你 e 好 formam um cumprimento. Antes de outro terceiro tom, o primeiro costuma soar como segundo tom.",
+      "task": "Qual cumprimento você usaria ao encontrar alguém?",
+      "options": [
+        "好",
+        "你好！",
+        "我"
+      ],
+      "answer": 1,
+      "feedback": "你好 é a saudação completa.",
+      "stroke": "你"
+    },
+    "nome": {
+      "level": 1,
+      "title": "Como você se chama?",
+      "goal": "Apresente-se pelo nome em mandarim.",
+      "lines": [
+        [
+          "你叫什么名字？",
+          "Nǐ jiào shénme míngzi?",
+          "Como você se chama?"
+        ],
+        [
+          "我叫安娜。",
+          "Wǒ jiào Ānnà.",
+          "Eu me chamo Ana."
+        ]
+      ],
+      "note": "我 significa “eu”. Em uma apresentação, coloque 叫 antes do nome.",
+      "task": "Qual frase apresenta a pessoa pelo nome?",
+      "options": [
+        "你叫什么名字？",
+        "你好！",
+        "我叫安娜。"
+      ],
+      "answer": 2,
+      "feedback": "我叫 + nome apresenta quem está falando.",
+      "stroke": "我"
+    },
+    "origem": {
+      "level": 1,
+      "title": "De onde você é?",
+      "goal": "Diga seu país de origem.",
+      "lines": [
+        [
+          "你是哪国人？",
+          "Nǐ shì nǎ guó rén?",
+          "De que país você é?"
+        ],
+        [
+          "我是巴西人。",
+          "Wǒ shì Bāxī rén.",
+          "Sou brasileiro ou brasileira."
+        ]
+      ],
+      "note": "Acrescente 人 ao nome do país para falar da nacionalidade.",
+      "task": "Como dizer “Sou do Brasil”?",
+      "options": [
+        "我是巴西人。",
+        "我叫安娜。",
+        "你是哪国人？"
+      ],
+      "answer": 0,
+      "feedback": "巴西 é Brasil. 巴西人 identifica uma pessoa brasileira.",
+      "stroke": "好"
+    }
+  },
+  "blocks": {
+    "1": [
+      {
+        "id": "22c45f3115eee24c",
+        "hanzi": "你好",
+        "prompt": "Que expressão você ouviu?",
+        "options": [
+          "Até amanhã",
+          "Desculpe",
+          "Olá",
+          "Obrigado"
+        ],
+        "answer": 2,
+        "listening": true
+      },
+      {
+        "id": "7e09ed127f8a582e",
+        "hanzi": "三个学生",
+        "prompt": "Quantos estudantes são mencionados?",
+        "options": [
+          "Oito",
+          "Três",
+          "Dois",
+          "Cinco"
+        ],
+        "answer": 1,
+        "listening": true
+      },
+      {
+        "id": "65ebfe7517b7fc7b",
+        "hanzi": "我喝水",
+        "prompt": "O que a pessoa bebe?",
+        "options": [
+          "Chá",
+          "Café",
+          "Leite",
+          "Água"
+        ],
+        "answer": 3,
+        "listening": true
+      },
+      {
+        "id": "a7b4ac383a8fbc3f",
+        "hanzi": "她是老师",
+        "prompt": "Qual é a profissão dela?",
+        "options": [
+          "Professora",
+          "Médica",
+          "Motorista",
+          "Atriz"
+        ],
+        "answer": 0,
+        "listening": true
+      },
+      {
+        "id": "db41d34a8dea8760",
+        "hanzi": "我叫李明。",
+        "prompt": "O que a pessoa informa?",
+        "options": [
+          "Sua idade",
+          "Seu país",
+          "Seu horário",
+          "Seu nome"
+        ],
+        "answer": 3,
+        "listening": false
+      },
+      {
+        "id": "26f08231a085a111",
+        "hanzi": "今天是星期一。",
+        "prompt": "Que dia é hoje?",
+        "options": [
+          "Domingo",
+          "Segunda-feira",
+          "Terça-feira",
+          "Sábado"
+        ],
+        "answer": 1,
+        "listening": false
+      },
+      {
+        "id": "ae360760d4632e31",
+        "hanzi": "我有一个弟弟。",
+        "prompt": "Quem é mencionado?",
+        "options": [
+          "Irmão mais novo",
+          "Irmã mais nova",
+          "Irmão mais velho",
+          "Pai"
+        ],
+        "answer": 0,
+        "listening": false
+      },
+      {
+        "id": "6852bd8bd8dd39c9",
+        "hanzi": "我想吃米饭。",
+        "prompt": "O que a pessoa quer comer?",
+        "options": [
+          "Pão",
+          "Fruta",
+          "Arroz",
+          "Peixe"
+        ],
+        "answer": 2,
+        "listening": false
+      }
+    ],
+    "2": [
+      {
+        "id": "5f9c203c22e7cb89",
+        "hanzi": "我们下午三点见。",
+        "prompt": "A que horas é o encontro?",
+        "options": [
+          "Às 19h",
+          "Às 15h",
+          "Às 13h",
+          "Às 17h"
+        ],
+        "answer": 1,
+        "listening": true
+      },
+      {
+        "id": "f6dae39e89c25817",
+        "hanzi": "请在学校门口等我。",
+        "prompt": "Onde a pessoa pede que a esperem?",
+        "options": [
+          "Na estação",
+          "Em casa",
+          "No parque",
+          "Na entrada da escola"
+        ],
+        "answer": 3,
+        "listening": true
+      },
+      {
+        "id": "da608adf3057b186",
+        "hanzi": "这个比那个便宜。",
+        "prompt": "O que ela diz sobre este produto?",
+        "options": [
+          "É mais barato",
+          "É maior",
+          "É mais caro",
+          "É menor"
+        ],
+        "answer": 0,
+        "listening": true
+      },
+      {
+        "id": "cf31bacd5ff299d5",
+        "hanzi": "我坐公共汽车去上班。",
+        "prompt": "Como a pessoa vai trabalhar?",
+        "options": [
+          "De bicicleta",
+          "A pé",
+          "De ônibus",
+          "De carro"
+        ],
+        "answer": 2,
+        "listening": true
+      },
+      {
+        "id": "29fd29e080777a46",
+        "hanzi": "他正在看书。",
+        "prompt": "O que ele faz agora?",
+        "options": [
+          "Faz compras",
+          "Dorme",
+          "Lê um livro",
+          "Escreve uma carta"
+        ],
+        "answer": 2,
+        "listening": false
+      },
+      {
+        "id": "92301accb2b1693a",
+        "hanzi": "我昨天没去学校。",
+        "prompt": "Quando a pessoa faltou?",
+        "options": [
+          "Ontem",
+          "Hoje",
+          "Amanhã",
+          "No domingo"
+        ],
+        "answer": 0,
+        "listening": false
+      },
+      {
+        "id": "47b3f2e6e5b86cff",
+        "hanzi": "请再说一次。",
+        "prompt": "O que se pede?",
+        "options": [
+          "Que escreva",
+          "Que saia",
+          "Que espere",
+          "Que repita"
+        ],
+        "answer": 3,
+        "listening": false
+      },
+      {
+        "id": "bdb5b1d686deccaa",
+        "hanzi": "从这里到医院很近。",
+        "prompt": "O que se sabe sobre o hospital?",
+        "options": [
+          "Fica à direita",
+          "Fica perto",
+          "Está fechado",
+          "É novo"
+        ],
+        "answer": 1,
+        "listening": false
+      }
+    ],
+    "3": [
+      {
+        "id": "ae3077533d1bfb0b",
+        "hanzi": "因为下雨，比赛改到明天了。",
+        "prompt": "O que mudou por causa da chuva?",
+        "options": [
+          "O dia da competição",
+          "O local da festa",
+          "A hora da aula",
+          "O preço da entrada"
+        ],
+        "answer": 0,
+        "listening": true
+      },
+      {
+        "id": "6f8cb5f9d3d0121d",
+        "hanzi": "如果你有空，就来我家吃饭吧。",
+        "prompt": "Qual é a condição do convite?",
+        "options": [
+          "Morar perto",
+          "Chegar cedo",
+          "Ter tempo livre",
+          "Levar comida"
+        ],
+        "answer": 2,
+        "listening": true
+      },
+      {
+        "id": "630cfaabc54755e2",
+        "hanzi": "我把手机忘在办公室了。",
+        "prompt": "Onde ficou o celular?",
+        "options": [
+          "No restaurante",
+          "No escritório",
+          "No ônibus",
+          "Em casa"
+        ],
+        "answer": 1,
+        "listening": true
+      },
+      {
+        "id": "2f585adf6c6af3b2",
+        "hanzi": "这条路太远，我们换一条吧。",
+        "prompt": "Que alternativa é sugerida?",
+        "options": [
+          "Ir a pé",
+          "Voltar amanhã",
+          "Chamar um amigo",
+          "Mudar de caminho"
+        ],
+        "answer": 3,
+        "listening": true
+      },
+      {
+        "id": "12989c6b8a7e757d",
+        "hanzi": "虽然很累，他还是完成了工作。",
+        "prompt": "O que aconteceu apesar do cansaço?",
+        "options": [
+          "Ele chegou cedo",
+          "Ele terminou o trabalho",
+          "Ele foi dormir",
+          "Ele pediu ajuda"
+        ],
+        "answer": 1,
+        "listening": false
+      },
+      {
+        "id": "5dafbe82fa87dd1e",
+        "hanzi": "她比以前更喜欢运动了。",
+        "prompt": "O que mudou?",
+        "options": [
+          "Ela parou de treinar",
+          "Ela mudou de cidade",
+          "Ela perdeu um jogo",
+          "Ela gosta mais de esportes"
+        ],
+        "answer": 3,
+        "listening": false
+      },
+      {
+        "id": "29a502fe3b0cfc55",
+        "hanzi": "请在出发以前给我打电话。",
+        "prompt": "Quando se deve telefonar?",
+        "options": [
+          "Depois do almoço",
+          "Durante a viagem",
+          "Antes de partir",
+          "Ao chegar"
+        ],
+        "answer": 2,
+        "listening": false
+      },
+      {
+        "id": "6a1f9bbee21fb487",
+        "hanzi": "要是明天下雨，我们就在家看电影。",
+        "prompt": "Qual é o plano em caso de chuva?",
+        "options": [
+          "Ver um filme em casa",
+          "Visitar amigos",
+          "Ir ao cinema",
+          "Adiar a viagem"
+        ],
+        "answer": 0,
+        "listening": false
+      }
+    ]
+  }
+}

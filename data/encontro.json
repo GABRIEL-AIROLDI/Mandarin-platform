@@ -1,0 +1,31 @@
+{
+  "level": 2,
+  "title": "Um encontro na escola",
+  "goal": "Combine o horário e o lugar de um encontro.",
+  "lines": [
+    [
+      "我们下午三点见。",
+      "Wǒmen xiàwǔ sān diǎn jiàn.",
+      "Vamos nos encontrar às três da tarde."
+    ],
+    [
+      "请在学校门口等我。",
+      "Qǐng zài xuéxiào ménkǒu děng wǒ.",
+      "Por favor, espere por mim na entrada da escola."
+    ]
+  ],
+  "audio_ids": [
+    "5f9c203c22e7cb89",
+    "f6dae39e89c25817"
+  ],
+  "note": "下午 indica o período da tarde. Em 在学校门口等我, o lugar aparece antes da ação de esperar.",
+  "task": "Qual combinação foi marcada?",
+  "options": [
+    "Às três da tarde, na entrada da escola.",
+    "Às três da manhã, na sala.",
+    "Às cinco da tarde, na estação."
+  ],
+  "answer": 0,
+  "feedback": "下午三点 indica três da tarde e 学校门口 indica a entrada da escola.",
+  "stroke": "我"
+}

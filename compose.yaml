@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16.9-alpine
+    environment:
+      POSTGRES_USER: mandarim_migrate
+      POSTGRES_DB: mandarim
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Defina APP_DB_PASSWORD}
+    volumes:
+      - dados:/var/lib/postgresql/data
+      - ./scripts/bootstrap-db.sh:/docker-entrypoint-initdb.d/01-app.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U mandarim_migrate -d mandarim"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  migrate:
+    build: .
+    environment:
+      DB_USER: mandarim_migrate
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+    command: ["sh","-ec","alembic upgrade head && python -m api.import_words && python -m scripts.grants"]
+    depends_on:
+      db: {condition: service_healthy}
+  api:
+    build: .
+    environment:
+      DB_USER: mandarim_app
+      DB_PASSWORD: ${APP_DB_PASSWORD}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      TUTOR_ENABLED: ${TUTOR_ENABLED:-false}
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./audio:/app/audio:ro"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+volumes:
+  dados:

@@ -19,19 +19,25 @@ def scripts():
 
 
 def verified_file(key, manifest_name, *, voice=None):
-    if key not in scripts():
+    text = scripts().get(key)
+    if text is None:
         return None
     folder = ROOT if voice is None else ROOT / "voices" / voice
     path = folder / (key + ".mp3")
     manifest = folder / manifest_name
-    if path.is_file() and manifest.is_file():
-        row = json.loads(manifest.read_text(encoding="utf8")).get(key, {})
-        if (
-            row.get("text") == scripts()[key]
-            and row.get("sha256") == hashlib.sha256(path.read_bytes()).hexdigest()
-        ):
-            return path
-    return None
+    try:
+        if not path.is_file() or not manifest.is_file():
+            return None
+        entries = json.loads(manifest.read_text(encoding="utf8"))
+        if not isinstance(entries, dict):
+            return None
+        row = entries.get(key)
+        if not isinstance(row, dict) or row.get("text") != text:
+            return None
+        checksum = hashlib.sha256(path.read_bytes()).hexdigest()
+        return path if row.get("sha256") == checksum else None
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
 
 
 def approved(key):

@@ -10,6 +10,10 @@ if (window.location.origin === "http://127.0.0.1:4173") {
   window.location.replace("http://127.0.0.1:4174/");
 }
 
+function resultName(level: number) {
+  return level === 4 ? "HSK 4 recomendado" : levelName(level);
+}
+
 function App() {
   const [signed, setSigned] = useState<boolean | null>(null),
     [register, setRegister] = useState(false),
@@ -50,18 +54,27 @@ function App() {
     setDash(dashboard);
     setVoice(dashboard.voice ?? "padrao");
   }
+  async function returnToLogin() {
+    setSigned(null);
+    setDash(null);
+    setAttempt(null);
+    setLesson(null);
+    setHeard([]);
+    setUnsaved({});
+    setSaveNotice("");
+    setVoice("padrao");
+    setDictionaryLevel("");
+    setView("home");
+    setRegister(false);
+    await api("auth/session");
+    setSigned(false);
+  }
   useEffect(() => {
     function endSession() {
-      setUnsaved({});
-      setSaveNotice("");
-      setSigned(false);
-      setDash(null);
-      setAttempt(null);
-      setLesson(null);
-      setHeard([]);
-      setView("home");
-      setRegister(false);
-      setErr("Sua sessão expirou. Entre para retomar.");
+      void act(async () => {
+        await returnToLogin();
+        setErr("Sua sessão expirou. Entre para retomar.");
+      });
     }
     window.addEventListener("mandarim-session-ended", endSession);
     api<{ signed_in: boolean }>("auth/session")
@@ -111,6 +124,38 @@ function App() {
       <b lang="zh">文</b> Caderno de Mandarim
     </span>
   );
+  const logout = (
+    <button
+      disabled={busy || Object.keys(unsaved).length > 0}
+      onClick={() =>
+        act(async () => {
+          await api("auth/logout", "POST");
+          await returnToLogin();
+        })
+      }
+    >
+      Sair
+    </button>
+  );
+  if (signed && !dash)
+    return (
+      <>
+        <header>{brand}{logout}</header>
+        <main className="desk">
+          <h1>Meu caderno</h1>
+          {err ? (
+            <>
+              <p role="alert">Não foi possível carregar o painel.</p>
+              <button disabled={busy} onClick={() => act(refresh)}>
+                Tentar carregar o painel
+              </button>
+            </>
+          ) : (
+            <p role="status">Carregando o painel…</p>
+          )}
+        </main>
+      </>
+    );
   if (!signed || !dash)
     return (
       <div className="landing">
@@ -152,8 +197,8 @@ function App() {
                     "POST",
                     { email: f.get("email"), password: f.get("password") },
                   );
-                  await refresh();
                   setSigned(true);
+                  await refresh();
                 });
               }}
             >
@@ -186,6 +231,7 @@ function App() {
             </form>
             <button
               className="link"
+              disabled={busy || signed === null}
               onClick={() => {
                 setRegister(!register);
                 setErr("");
@@ -219,23 +265,7 @@ function App() {
           <button disabled={busy || Object.keys(unsaved).length > 0} onClick={() => navigate("settings")}>Configurações</button>
           <button disabled={busy || Object.keys(unsaved).length > 0} onClick={() => navigate("home")}>Meu estudo</button>
           <button disabled={busy || Object.keys(unsaved).length > 0} onClick={() => { setDictionaryLevel(""); navigate("words"); }}>Vocabulário</button>
-          <button
-            disabled={busy || Object.keys(unsaved).length > 0}
-            onClick={() =>
-              act(async () => {
-                await api("auth/logout", "POST");
-                await api("auth/session");
-                setSigned(false);
-                setDash(null);
-                setLesson(null);
-                setAttempt(null);
-                setRegister(false);
-                navigate("home");
-              })
-            }
-          >
-            Sair
-          </button>
+          {logout}
         </nav>
       </header>
       <main className="desk">
@@ -320,7 +350,7 @@ function App() {
                   onClick={() => act(() => openAttempt(h.id))}
                 >
                   <span>Tentativa {dash.history.length - i}</span>
-                  {h.result === null ? "Retomar →" : levelName(h.result)}
+                  {h.result === null ? "Retomar →" : resultName(h.result)}
                 </button>
               ))}
             </section>
@@ -440,11 +470,14 @@ function App() {
               </>
             ) : (
               <>
-                <h1>
-                  {levelName(attempt.result)}
-                  {attempt.result === 4 ? " provisório" : ""}
-                </h1>
-                <p>{attempt.result === 4 && "Você atingiu o mínimo em escuta e leitura nos três blocos, até o HSK 3. O HSK 4 é o ponto sugerido para começar a estudar. "}O teste avalia escuta e leitura. Fala e escrita ficam para outra avaliação.</p>
+                <h1 id="placement-heading" tabIndex={-1}>{resultName(attempt.result)}</h1>
+                {attempt.result === 4 && (
+                  <p>
+                    Você concluiu os blocos HSK 1 a 3. Pelo seu resultado em
+                    escuta e leitura, recomendamos começar o estudo do HSK 4.
+                  </p>
+                )}
+                <p>O teste avalia escuta e leitura. Fala e escrita ficam para outra avaliação.</p>
                 {Object.entries(attempt.blocks).map(([n, s]) => (
                   <p key={n}>
                     HSK {n} · Escuta {s.escuta}/4 · Leitura {s.leitura}/4{" "}
@@ -457,13 +490,19 @@ function App() {
                             : "leitura")}
                   </p>
                 ))}
-                <p>
-                  {attempt.result > 2
-                    ? "A primeira aula deste nível ainda está em preparação. Revisão disponível: Como você se chama?"
-                    : "Primeira aula: " +
-                      dash.lessons.find((l) => l.level === attempt.result)
-                        ?.title}
-                </p>
+                {attempt.result === 4 ? (
+                  <p>
+                    A trilha HSK 4 oferece vocabulário e revisão de aulas anteriores.
+                    As aulas de HSK 4 estão em preparação.
+                  </p>
+                ) : (
+                  <p>
+                    {attempt.result === 3
+                      ? "A primeira aula deste nível ainda está em preparação. Revisão disponível: Como você se chama?"
+                      : "Primeira aula: " +
+                        dash.lessons.find((l) => l.level === attempt.result)?.title}
+                  </p>
+                )}
                 <div className="actions">
                   <button
                     disabled={busy}
@@ -483,7 +522,7 @@ function App() {
                   <button onClick={() => {
                     setDictionaryLevel(String(attempt.result || 1));
                     navigate("words");
-                  }}>Vocabulário HSK {attempt.result || 1}</button>
+                  }}>Ver vocabulário HSK {attempt.result || 1}</button>
                   <button
                     className="quiet"
                     onClick={() =>

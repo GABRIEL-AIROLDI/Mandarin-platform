@@ -1,8 +1,29 @@
 .git
-.env
-.venv
-web/node_modules
-web/dist
+**/.env
+**/.env.*
+**/.venv
+**/.preview-db
+**/node_modules
+**/dist
 **/__pycache__
-.pytest_cache
-.ruff_cache
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+
+# Credenciais e requisições locais
+**/secrets
+**/credentials.local.json
+**/.api-local
+**/*.key
+**/*.p12
+**/*.pfx
+**/requests/private
+**/responses/private
+**/*.local.http
+**/*.private.har
+
+# Sessões, diagnósticos e gravações do aluno
+**/playwright/.auth
+**/test-results
+**/playwright-report
+**/recordings/private

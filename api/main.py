@@ -11,7 +11,7 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StrictInt
 
 from api.auth import router, session
 from api.content import LESSONS, VERSION, decide
@@ -55,16 +55,16 @@ async def headers(request, call_next):
 
 
 class Answers(BaseModel):
-    answers: dict[str, int] = Field(max_length=8)
+    answers: dict[str, StrictInt] = Field(max_length=8)
 
 
 class PathChoice(BaseModel):
-    level: int = Field(ge=0, le=4)
+    level: StrictInt = Field(ge=0, le=4)
     attempt: UUID | None = None
 
 
 class Practice(BaseModel):
-    option: int = Field(ge=0, le=3)
+    option: StrictInt = Field(ge=0, le=3)
 
 
 def find(c, owner, ident):

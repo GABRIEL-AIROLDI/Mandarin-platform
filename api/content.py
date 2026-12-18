@@ -13,7 +13,11 @@ def items(level):
 
 
 def decide(level, listening, reading):
-    if level not in (1, 2, 3) or not all(0 <= n <= 4 for n in (listening, reading)):
+    if (
+        type(level) is not int
+        or level not in (1, 2, 3)
+        or not all(type(n) is int and 0 <= n <= 4 for n in (listening, reading))
+    ):
         raise ValueError("Pontuação inválida")
     if level == 1 and listening + reading <= 2:
         return 0

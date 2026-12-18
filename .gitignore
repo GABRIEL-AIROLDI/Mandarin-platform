@@ -15,10 +15,16 @@ kokoro-*/
 *.key
 *.p12
 *.pfx
-/secrets/
-/credentials.local.json
-/.api-local/
-/requests/private/
-/responses/private/
+secrets/
+credentials.local.json
+.api-local/
+**/requests/private/
+**/responses/private/
 *.local.http
 *.private.har
+
+# Sessões de navegador, diagnósticos e gravações locais
+**/playwright/.auth/
+test-results/
+playwright-report/
+**/recordings/private/

@@ -58,7 +58,9 @@ def session(req, conn, *, mutation=False, anonymous=False):
         .first()
     )
     if not row or (not anonymous and not row["owner"]):
-        raise HTTPException(401, "Entre para continuar.")
+        raise HTTPException(
+            401, "Entre para continuar.", headers={"X-Session-State": "expired"}
+        )
     if mutation and (
         req.headers.get("origin") != origin
         or not hmac.compare_digest(

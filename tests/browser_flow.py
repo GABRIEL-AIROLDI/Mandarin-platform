@@ -5,10 +5,14 @@ import uuid
 
 from playwright.sync_api import expect, sync_playwright
 
-from tests.browser_personal import verify_personal, verify_recording
+from tests.browser_dictionary import verify_dictionary
+from tests.browser_network import hold_next
+from tests.browser_personal import mock_microphone, verify_personal, verify_recording
 
 
 def main():
+    if os.getenv("MANDARIM_TEST_DB") != "1":
+        raise RuntimeError("Use um banco descartável.")
     email = f"browser-{uuid.uuid4().hex}@example.org"
     password = "Meu caderno local " + uuid.uuid4().hex
     with sync_playwright() as p:
@@ -23,14 +27,17 @@ def main():
             ],
         )
         page = browser.new_page(viewport={"width": 1120, "height": 800})
+        mock_microphone(page)
         errors = []
-        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.on("pageerror", lambda exc: errors.append(exc.name))
         page.goto("http://localhost:8080")
         page.get_by_role("button", name="Criar minha conta").click()
         page.get_by_label("E-mail").fill(email)
         page.get_by_label("Senha", exact=True).fill(password)
         page.get_by_role("button", name="Criar conta").click()
-        verify_personal(page)
+        verify_dictionary(page)
+        page.set_viewport_size({"width": 1120, "height": 800})
+        verify_personal(page, email, password)
         page.get_by_role("button", name="Abrir aula").click()
         verify_recording(page)
         page.get_by_role("button", name="mā", exact=True).click()
@@ -54,7 +61,12 @@ def main():
         page.get_by_role("radio", name="Seu nome").check()
         expect(page.get_by_role("radio", name="Seu nome")).to_be_checked()
         expect(page.get_by_role("status").filter(has_text="pendentes")).to_be_visible()
+        release = hold_next(page, save_route)
         page.get_by_role("button", name="Tentar salvar novamente").click()
+        page.wait_for_function("window.pendingResponse === true")
+        expect(page.get_by_role("status").filter(has_text="Salvando respostas")).to_be_visible()
+        expect(page.get_by_role("status").filter(has_text="Respostas salvas.")).to_have_count(0)
+        release()
         expect(page.get_by_role("status").filter(has_text="Respostas salvas.")).to_be_visible()
         page.reload()
         page.get_by_role("button", name="Retomar").click()

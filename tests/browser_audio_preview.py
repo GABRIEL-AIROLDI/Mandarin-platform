@@ -4,18 +4,19 @@ import os
 from playwright.sync_api import sync_playwright
 
 from api.media import scripts
+from tests.browser_network import preview_origin
 
 
 def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROME_BINARY") or None)
         page = browser.new_page()
-        page.goto("http://127.0.0.1:4174/")
+        page.goto(preview_origin())
         for key in scripts():
             page.set_content('<button>Ouvir</button><audio preload="none"></audio>')
             page.evaluate("""key => {
                 const audio = document.querySelector('audio');
-                audio.src = 'http://127.0.0.1:4174/api/audio/' + key;
+                audio.src = '/api/audio/' + key;
                 audio.onended = () => document.body.dataset.ended = 'yes';
                 document.querySelector('button').onclick = () => audio.play();
             }""", key)

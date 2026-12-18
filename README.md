@@ -21,7 +21,7 @@ No arquivo .env, substitua os dois exemplos de senha por valores locais diferent
 1. Abra **Criar minha conta** e cadastre um e-mail e uma senha de 15 a 128 caracteres.
 2. Em **Fundamentos**, abra **Os quatro tons**, veja a animação e responda à prática. Uma resposta incorreta fica disponível para revisão durante a aula. Acertar salva a conclusão.
 3. Selecione **Seguir esta trilha** em HSK 1 e abra **Como você se chama?**. O tutor recebe uma tentativa por rodada. A prática guiada já funciona sem chave.
-4. Em **Nivelamento**, cada bloco tem quatro itens de escuta e quatro de leitura. O rascunho é salvo a cada escolha. O aluno pode sair, entrar novamente e retomar pelo histórico. Em desenvolvimento, o MP3 pendente de revisão impede a conclusão até a liberação. Os placares e a recomendação ficam disponíveis ao concluir. Aplicar a recomendação é uma ação separada.
+4. Em **Nivelamento**, cada bloco tem quatro itens de escuta e quatro de leitura. O rascunho é salvo a cada escolha. O aluno pode sair, entrar novamente e retomar pelo histórico. Em desenvolvimento, o MP3 pendente de revisão impede a conclusão até a liberação. O resultado mostra as notas de escuta e leitura por bloco. Se você passar nos três blocos, verá **HSK 4 recomendado**. **Ver vocabulário HSK 4** abre o filtro sem alterar a trilha. **Aplicar recomendação** salva a escolha na conta. Enquanto as aulas desse nível estão em preparação, você pode consultar o vocabulário e revisar uma aula anterior.
 5. Em **Vocabulário**, pesquise hanzi ou pinyin com marcas tonais e filtre por nível. A interface mostra a fonte e o estado da conferência. As definições importadas estão em inglês. As traduções em português das aulas são autorais.
 
 ## Fontes, importação e conferência
@@ -44,7 +44,7 @@ Os 23 MP3 iniciais acompanham a pasta audio. Cada arquivo tem metadados com text
 py -3.12 -m scripts.audio approve nome-0
 ```
 
-A aprovação registra o hash dos bytes e o texto. O backend consulta o manifesto a cada reprodução. A montagem do diretório permite liberar material sem reconstruir a imagem. Para refazer a síntese local, instale Python 3.12 e FFmpeg no PATH e execute na raiz do projeto:
+A aprovação registra o hash dos bytes e o texto. A comparação com o manifesto detecta divergências nos arquivos. Restrinja a escrita do manifesto e dos MP3 a quem revisa o conteúdo. O Compose monta o catálogo em modo de leitura para a API. Um manifesto ilegível, malformado ou incompatível deixa o arquivo indisponível. Só a prévia técnica em loopback usa `preview.json` como alternativa, com a mesma verificação de roteiro e hash. A reprodução técnica não equivale à revisão linguística. O backend consulta o manifesto a cada reprodução. A montagem do diretório permite liberar material sem reconstruir a imagem. Para refazer a síntese local, instale Python 3.12 e FFmpeg no PATH e execute na raiz do projeto:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -76,21 +76,53 @@ npm run build
 Pop-Location
 ```
 
-Para testar o backend com um PostgreSQL **descartável** e uma URL com permissão de migração, em PowerShell:
+### Proteção dos arquivos locais
+
+Na raiz, execute `.\tests\check_private.ps1` antes do commit e na verificação semanal. O script confere exclusões, arquivos ignorados que já entraram no índice, materiais essenciais e `git diff --cached --check`. Revise também o diff, os recursos gerados e os caminhos copiados pelo Dockerfile com saída sanitizada. Mantenha credenciais e gravações privadas fora das pastas de conteúdo compartilhadas com a aplicação. A lista `data/passwords.txt` contém exemplos públicos de escolhas fracas, usados pelo cadastro. Não inclua nela senhas de usuários.
+
+### Regressão semanal local
+
+Use Python 3.12, Google Chrome e PostgreSQL descartável em loopback. Comece na raiz do projeto com o frontend compilado. Configure a autenticação do banco fora do repositório. A URL abaixo é um exemplo para uma instância exclusiva já criada. O usuário do banco de teste precisa de permissão para migrar.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt -r requirements-test.txt
-$env:DATABASE_URL = 'postgresql+psycopg://localhost:5432/mandarim_test'
+$env:Path = (Resolve-Path .venv\Scripts).Path + ';' + $env:Path
+$env:PYTHONUTF8 = '1'
+$env:CHROME_BINARY = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
 $env:MANDARIM_TEST_DB = '1'
-.\.venv\Scripts\alembic upgrade head
-.\.venv\Scripts\python -m pytest -q tests/test_platform.py
-.\.venv\Scripts\ruff check api scripts tests
+$env:TUTOR_ENABLED = 'false'
+$env:APP_ORIGIN = 'http://localhost:8080'
+$env:TEST_ORIGIN = $env:APP_ORIGIN
+$env:DATABASE_URL = 'postgresql+psycopg://127.0.0.1:5432/mandarim_test'
+python -m compileall -q api scripts tests
+python -m ruff check api scripts tests
+python -m alembic upgrade head
+python -m api.import_words
+python -m pytest -q --tb=line tests/test_platform.py tests/test_search.py tests/test_security_review.py tests/test_media_session.py
 ```
 
-O teste de navegador cria uma conta. Com a aplicação de teste em localhost:8080 e MP3 pendentes de revisão, execute `.\.venv\Scripts\python -m playwright install chromium` e `.\.venv\Scripts\python -m tests.browser_flow`. CHROME_BINARY permite apontar para um Chromium local.
+A suíte verifica a sessão encerrada pelo status 401 com o cabeçalho `X-Session-State: expired`. Uma falha de credenciais mantém a resposta 401 sem esse indicador. Para repetir uma consulta ao painel, use **Tentar carregar o painel**. A ação faz apenas uma leitura adicional, sem reenviar a senha.
 
-A verificação semanal inclui as duas suítes de navegador. Execute primeiro `python -m tests.browser_flow` com a API local ativa. Encerre essa API antes de executar `python -m tests.browser_placement`, que inicia a sua própria instância na porta 8080. Use o Python da .venv, o mesmo banco descartável e MANDARIM_TEST_DB=1 nos dois comandos. O segundo percurso verifica 1120 e 390 px. O primeiro interrompe um salvamento, tenta novamente, recarrega a página e verifica a retomada após novo login.
+Para os percursos de navegador, use outro banco descartável vazio, como `mandarim_browser_test`, para isolar os contadores de autenticação. Ajuste `DATABASE_URL` e repita a migração e a importação. Abra os dois terminais com as mesmas variáveis e o mesmo Python. Em um deles, execute `python -m uvicorn api.main:app --host 127.0.0.1 --port 8080 --no-access-log`. Aguarde a inicialização e rode no outro terminal, em sequência, os comandos abaixo.
+
+```powershell
+python -m pytest -q --tb=line tests/browser_recovery.py
+python -m tests.search_acceptance
+python -m tests.browser_flow
+```
+
+Encerre a API de teste com Ctrl+C. Execute `python -m tests.browser_placement` com a porta 8080 livre. O teste cria e encerra sua própria API e usa um manifesto de áudio temporário. Ele compara as preferências padrão e regional nas larguras de 1120 e 390 px. Após a saída, um novo contexto do Chrome confirma a trilha, a conclusão da aula, a voz e os placares da conta.
+
+Use uma instância de teste isolada também para o inventário de áudio e o atalho de recomendação. No primeiro terminal, configure `$env:APP_ORIGIN = 'http://127.0.0.1:4174'` para habilitar o inventário técnico e rode `python -m uvicorn api.main:app --host 127.0.0.1 --port 4175 --no-access-log`. Os dois ensaios abaixo usam somente leituras do servidor local em 4175. A sessão e o resultado do teste de atalho são simulados.
+
+```powershell
+$env:PREVIEW_TEST_ORIGIN = 'http://127.0.0.1:4175'
+python -m tests.browser_recommendation
+python -m tests.browser_audio_preview
+```
+
+Ao final, encerre a instância de teste e descarte apenas os bancos criados para essa execução. As falhas de rede, as respostas atrasadas, o microfone e os timbres alternativos usam simulações locais. As contas, o login, o salvamento e a retomada dos percursos integrados passam pela API e pelo PostgreSQL. Identifique no relatório a versão do Git, o diff local, a etapa e o comando de cada resultado. Registre apenas métodos, rotas, estados e contagens nos diagnósticos de autenticação.
 
 ## Próximas fases
 
@@ -102,7 +134,7 @@ A verificação semanal inclui as duas suítes de navegador. Execute primeiro `p
 | HSK 5 | Resumir proposta e justificar decisão | Hanzi como padrão, comparação com modelo após nova tentativa |
 | HSK 6 | Comparar argumentos e defender posição | Registro formal, avaliação complementar, áudio a 1× e 1,1× |
 
-A expansão requer conteúdo revisado, tarefa de conclusão e persistência de progresso para cada nível. A prática oral opcional pode usar transcrição por iniciativa do aluno. O nivelamento atual avalia apenas leitura e escuta e dá HSK 4 provisório a quem passa nos três blocos.
+A expansão requer conteúdo revisado, tarefa de conclusão e persistência de progresso para cada nível. A prática oral opcional pode usar transcrição por iniciativa do aluno. A edição `piloto-1` avalia escuta e leitura dos blocos HSK 1 a 3. O HSK 4 é uma recomendação de estudo. Avaliar o HSK 4 exigirá uma nova edição, bloco próprio, conteúdo e áudio revisados, regras de pontuação com testes de limites e aprovação pedagógica. As tentativas anteriores devem manter sua edição e seus resultados.
 
 ## Registro da validação local
 

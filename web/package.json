@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc --noEmit && vite build",
+    "build": "node build.mjs",
+    "test:build": "node --test build.test.mjs",
     "lint": "eslint src",
     "dev": "vite"
   },
